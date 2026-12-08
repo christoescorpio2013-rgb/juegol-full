@@ -1,102 +1,126 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JuegosFullPC - Descarga Juegos Full para PC</title>
+    <title>Juegos Gamer 2027 - Descarga Juegos Gratis para PC</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0b0e14;
             color: #e2e8f0;
         }
-
         .game-card {
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-
         .game-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.25);
+            transform: translateY(-4px);
             border-color: #10b981;
-        }
-
-        .game-card:hover .game-img {
-            transform: scale(1.06);
-        }
-
-        .game-img {
-            transition: transform 0.35s ease;
-        }
-
-        /* Scrollbar personalizada */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0e14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #10b981;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Barra de Navegación -->
-    <header class="bg-[#111622]/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between py-3.5 gap-4">
-                
-                <!-- Logo -->
-                <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group">
-                    <div class="bg-emerald-500 text-slate-950 p-2 rounded-lg font-extrabold text-xl shadow-lg shadow-emerald-500/20 group-hover:bg-emerald-400 transition">
-                        <i class="fa-solid fa-gamepad"></i>
-                    </div>
-                    <div>
-                        <span class="text-xl font-extrabold tracking-tight text-white">JUEGOS<span class="text-emerald-400">FULL</span>PC</span>
-                        <span class="block text-[10px] text-slate-400 uppercase tracking-widest -mt-1">Portal de Descargas</span>
-                    </div>
-                </a>
-
-                <!-- Buscador -->
-                <div class="relative w-full md:w-96">
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        placeholder="Buscar juego por nombre..." 
-                        class="w-full bg-[#1a2234] text-sm text-white placeholder-slate-400 pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
-                    >
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                    <button id="clearSearch" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-white text-sm">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+    <!-- Navegación Superior -->
+    <header class="bg-[#111622] border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Logo -->
+            <a href="#" onclick="resetAll()" class="flex items-center gap-3">
+                <div class="bg-emerald-500 text-slate-950 p-2.5 rounded-xl font-extrabold text-xl">
+                    <i class="fa-solid fa-gamepad"></i>
                 </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">JUEGOS <span class="text-emerald-400">GAMER 2027</span></span>
+                    <span class="block text-[10px] text-slate-400 uppercase tracking-widest">Descargas Gratis PC</span>
+                </div>
+            </a>
 
-                <!-- Enlaces rápidos -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <button onclick="resetFilters()" class="hover:text-emerald-400 transition">Inicio</button>
-                    <button onclick="filterByTag('Más Descargados')" class="hover:text-emerald-400 transition">Más Descargados</button>
-                    <button onclick="filterByTag('Español')" class="hover:text-emerald-400 transition">En Español</button>
-                    <button onclick="openRequestModal()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 px-3.5 py-1.5 rounded-lg border border-slate-700 transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Pedir Juego
-                    </button>
-                </nav>
+            <!-- Buscador -->
+            <div class="relative w-full md:w-96">
+                <input 
+                    type="text" 
+                    id="searchBox" 
+                    onkeyup="filtrarJuegos()"
+                    placeholder="Buscar juego por nombre..." 
+                    class="w-full bg-[#1a2234] text-sm text-white placeholder-slate-400 pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500"
+                >
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
             </div>
 
-            <!-- Barra de Géneros -->
-            <div class="flex items-center gap-2 overflow-x-auto py-2.5 border-t border-slate-800/80 text-xs font-semibold no-scrollbar" id="genreBar">
-                <button data-genre="Todos" class="genre-btn active bg-emerald-500 text-slate-950 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Todos</button>
-                <button data-genre="Acción" class="genre-btn bg-[#1a2234] hover:bg-slate-700 text-slate-300 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Acción</button>
-                <button data-genre="Aventura" class="genre-btn bg-[#1a2234] hover:bg-slate-700 text-slate-300 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Aventura</button>
-                <button data-genre="RPG" class="genre-btn bg-[#1a2234] hover:bg-slate-700 text-slate-300 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">RPG</button>
-                <button data-genre="Deportes" class="genre-btn bg-[#1a2234] hover:bg-slate-700 text-slate-300 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Deportes</button>
+            <!-- Botón Solicitar -->
+            <button onclick="abrirModalPedir()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm transition">
+                <i class="fa-solid fa-plus mr-1"></i> Pedir Juego
+            </button>
+        </div>
+
+        <!-- Categorías / Géneros -->
+        <div class="max-w-7xl mx-auto px-4 py-2.5 border-t border-slate-800 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
+            <button onclick="filtrarGenero('Todos', this)" class="cat-btn bg-emerald-500 text-slate-950 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Todos</button>
+            <button onclick="filtrarGenero('Acción', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Acción</button>
+            <button onclick="filtrarGenero('Aventura', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Aventura</button>
+            <button onclick="filtrarGenero('RPG', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">RPG</button>
+            <button onclick="filtrarGenero('Deportes', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Deportes</button>
+            <button onclick="filtrarGenero('Carreras', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Carreras</button>
+            <button onclick="filtrarGenero('Terror', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Terror</button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+
+        <!-- Banner Destacado -->
+        <div class="relative rounded-2xl overflow-hidden mb-10 border border-slate-800 bg-[#131926]">
+            <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg" alt="Cyberpunk 2077" class="w-full h-64 sm:h-80 object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b0e14] via-[#0b0e14]/80 to-transparent flex flex-col justify-center p-6 sm:p-10">
+                <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full w-fit mb-3">
+                    DESTACADO 2027
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">Cyberpunk 2077: Phantom Liberty</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mb-5">
+                    Explora Night City con la edición completa en Español. Incluye el juego base actualizado y toda la expansión.
+                </p>
+                <button onclick="abrirDescarga('Cyberpunk 2077: Phantom Liberty', 'RPG', '85.4 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm w-fit transition">
+                    <i class="fa-solid fa-download mr-1"></i> Descargar Gratis
+                </button>
+            </div>
+        </div>
+
+        <!-- Título de Sección: ÚLTIMOS LANZAMIENTOS -->
+        <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-1.5 h-7 bg-emerald-500 rounded-full"></div>
+                <h2 id="tituloSeccion" class="text-xl sm:text-2xl font-extrabold text-white uppercase">Últimos lanzamientos</h2>
+            </div>
+            <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-lg">100% Gratis</span>
+        </div>
+
+        <!-- Cuadrícula de Juegos (Directo en HTML para carga garantizada) -->
+        <div id="listaJuegos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <!-- JUEGO 1 -->
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="grand theft auto v gta 5" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA V" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">105 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Grand Theft Auto V</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Vive la historia entrelazada de Michael, Franklin y Trevor en la ciudad de Los Santos.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Grand Theft Auto V', 'Acción', '105 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <!-- JUEGO 2 -->
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="red dead redemption 2" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg
